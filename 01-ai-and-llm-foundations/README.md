@@ -10,3 +10,19 @@
 ## Revision
 - [Foundations cheat sheet](./revision/foundations-cheatsheet.md)
 - [Foundations quiz](./revision/foundations-quiz.md)
+
+## How the lessons connect
+
+Lesson 01 explains the whole agent system. Lesson 02 zooms in on the LLM inside that system: how it processes context, proposes next steps, and generates outputs. Together, they connect the agent's model, tools, orchestration, and state into one execution loop.
+
+```mermaid
+flowchart TB
+  U[User goal] --> O[Orchestration / controller]
+  O --> M[LLM reasoning engine]
+  M -->|Tool call decision| O
+  O --> T[Tools]
+  T -->|Tool result| O
+  O --> S[State / context]
+  S --> O
+  O --> R[Final response]
+```
